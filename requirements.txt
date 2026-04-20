@@ -1,0 +1,38 @@
+# ============================================================
+# AlgoTrader India - requirements.txt  (v2 - Production Grade)
+# Python >= 3.11 required
+# ============================================================
+
+# --- Core async & utilities ---
+pytz==2024.1                  # IST timezone handling
+
+# --- Data processing ---
+pandas==2.2.2
+numpy==1.26.4
+pyarrow==16.1.0               # Parquet read/write
+
+# --- Configuration ---
+python-dotenv==1.0.1          # .env file loader
+
+# --- Broker SDKs (install only what you need) ---
+kiteconnect==5.0.1            # Zerodha
+smartapi-python==1.3.8        # Angel One
+pyotp==2.9.0                  # TOTP for Angel One 2FA
+websocket-client==1.8.0       # Required by SmartApi WS
+fyers-apiv3==3.1.3            # Fyers
+upstox-python-sdk==2.7.4      # Upstox
+protobuf==4.25.3              # Upstox WS protobuf feed
+
+# --- HTTP ---
+requests==2.32.3
+
+# --- Dashboard ---
+streamlit==1.35.0
+
+# --- Testing ---
+pytest==8.2.1
+pytest-asyncio==0.23.7
+pytest-mock==3.14.0
+
+# --- Type checking (dev) ---
+mypy==1.10.0

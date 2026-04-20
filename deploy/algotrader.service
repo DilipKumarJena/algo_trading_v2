@@ -1,0 +1,45 @@
+[Unit]
+Description=AlgoTrader India - NSE/BSE Algorithmic Trading System
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=algotrader
+Group=algotrader
+WorkingDirectory=/opt/algo_trading
+Environment="PYTHONPATH=/opt/algo_trading"
+Environment="PYTHONUNBUFFERED=1"
+
+# Load environment secrets from secure file (not world-readable)
+EnvironmentFile=/opt/algo_trading/config/.env
+
+ExecStartPre=/usr/bin/python3 /opt/algo_trading/utils/refresh_token.py --broker zerodha --config /opt/algo_trading/config/config.json
+ExecStart=/usr/bin/python3 /opt/algo_trading/main.py \
+    --broker zerodha \
+    --instrument NIFTY \
+    --mode live \
+    --config /opt/algo_trading/config/config.json
+
+# Restart only on abnormal exit (not on manual stop)
+Restart=on-failure
+RestartSec=30
+StartLimitInterval=300
+StartLimitBurst=5
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/algo_trading/logs /opt/algo_trading/data /opt/algo_trading/config
+PrivateTmp=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=algotrader
+
+[Install]
+WantedBy=multi-user.target
